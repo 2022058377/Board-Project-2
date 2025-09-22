@@ -1,0 +1,8 @@
+spring:
+  security:
+    user:
+      name: crash-admin
+      password: crash-admin-password
+
+jwt:
+  secret-key: X2NyYXNoX3NlcnZpY2Vfc3VwZXJfc2VjcmV0X2tleV8=
