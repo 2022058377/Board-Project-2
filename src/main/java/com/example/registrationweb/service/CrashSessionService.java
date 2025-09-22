@@ -80,7 +80,7 @@ public class CrashSessionService {
         crashSessionEntityRepository.delete(crashSessionEntity);
     }
 
-    private CrashSessionEntity getCrashSessionEntityById(Long sessionId) {
+    public CrashSessionEntity getCrashSessionEntityById(Long sessionId) {
 
         return crashSessionEntityRepository.findById(sessionId)
                 .orElseThrow(() -> new CrashSessionNotFoundException(sessionId));

@@ -3,10 +3,14 @@ package com.example.registrationweb.controller;
 import com.example.registrationweb.model.crashsession.CrashSession;
 import com.example.registrationweb.model.crashsession.CrashSessionPatchRequestBody;
 import com.example.registrationweb.model.crashsession.CrashSessionPostRequestBody;
+import com.example.registrationweb.model.crashsession.CrashSessionRegistrationStatus;
+import com.example.registrationweb.model.entity.UserEntity;
 import com.example.registrationweb.service.CrashSessionService;
+import com.example.registrationweb.service.RegistrationService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,7 +19,11 @@ import java.util.List;
 @RequestMapping("/api/v1/crash-sessions")
 public class CrashSessionController {
 
-    @Autowired private CrashSessionService crashSessionService;
+    @Autowired
+    private CrashSessionService crashSessionService;
+
+    @Autowired
+    private RegistrationService registrationService;
 
     @GetMapping
     public ResponseEntity<List<CrashSession>> getCrashSessions() {
@@ -35,7 +43,7 @@ public class CrashSessionController {
     }
 
     @PostMapping
-    public ResponseEntity<CrashSession> createCrashSessionS(
+    public ResponseEntity<CrashSession> createCrashSession(
             @Valid @RequestBody CrashSessionPostRequestBody body
     ) {
 
@@ -61,5 +69,18 @@ public class CrashSessionController {
         crashSessionService.deleteSession(sessionId);
 
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/{sessionId}/registration-status")
+    public ResponseEntity<CrashSessionRegistrationStatus> getCrashSessionRegistrationStatusById
+            (@PathVariable Long sessionId,
+             Authentication authentication) {
+
+        var registrationStatus =
+                registrationService.getCrashSessionRegistrationStatusById(
+                        sessionId, (UserEntity) authentication.getPrincipal()
+                );
+
+        return ResponseEntity.ok(registrationStatus);
     }
 }

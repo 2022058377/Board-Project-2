@@ -46,9 +46,16 @@ public class WebConfig {
                         (request) -> request
                                 .requestMatchers(HttpMethod.POST, "/api/*/users", "/api/*/users/authenticate")
                                 .permitAll()
-                                .requestMatchers(HttpMethod.GET, "/api/*/session-speakers", "/api/*/users/session-speakers/**")
+                                .requestMatchers(HttpMethod.GET,
+                                        "/api/*/session-speakers",
+                                        "/api/*/users/session-speakers/**",
+                                        "/api/*/crash-sessions",
+                                        "/api/v1/crash-sessions/**")
                                 .permitAll()
-                                .requestMatchers("/api/*/session-speakers", "/api/*/users/session-speakers/**")
+                                .requestMatchers("/api/*/session-speakers",
+                                        "/api/*/users/session-speakers/**",
+                                        "/api/*/crash-sessions",
+                                        "/api/v1/crash-sessions/**")
                                 .hasAuthority(Role.ADMIN.name())
                                 .anyRequest().authenticated()
                 )
